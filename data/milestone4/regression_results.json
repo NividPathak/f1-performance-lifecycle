@@ -1,0 +1,79 @@
+{
+ "linear": {
+  "n_train": 731,
+  "n_test": 374,
+  "rmse": 3.069,
+  "mae": 2.321,
+  "r2": 0.636,
+  "train_r2": 0.658,
+  "grid_only": {
+   "rmse": 3.634,
+   "mae": 2.785,
+   "r2": 0.489
+  },
+  "intercept": 5.092,
+  "coef": {
+   "quali_position": 0.52,
+   "grid_penalty": 0.207,
+   "team_form": -0.205,
+   "driver_form": -0.067
+  },
+  "coef_per_sd": {
+   "quali_position": 2.992,
+   "grid_penalty": 0.55,
+   "team_form": -1.1,
+   "driver_form": -0.387
+  }
+ },
+ "logistic": {
+  "intercept": 1.259,
+  "coef": {
+   "quali_position": -0.1925,
+   "grid_penalty": -0.0634,
+   "log_team_form": 0.395,
+   "log_driver_form": 0.1924
+  },
+  "odds_ratio": {
+   "quali_position": 0.825,
+   "grid_penalty": 0.939,
+   "log_team_form": 1.484,
+   "log_driver_form": 1.212
+  },
+  "cm": [
+   [
+    174,
+    46
+   ],
+   [
+    45,
+    175
+   ]
+  ],
+  "train_acc": 0.7744,
+  "compare": {
+   "Logistic regression": {
+    "accuracy": 0.7932,
+    "log_loss": 0.4759,
+    "auc": 0.8547
+   },
+   "Logistic, raw form": {
+    "accuracy": 0.7705,
+    "log_loss": 0.4963,
+    "auc": 0.8395
+   },
+   "Logistic on NB's bins": {
+    "accuracy": 0.8045,
+    "log_loss": 0.4797,
+    "auc": 0.8491
+   },
+   "Multinomial NB (Part 3)": {
+    "accuracy": 0.8,
+    "log_loss": 0.573,
+    "auc": 0.8562
+   },
+   "Grid-only rule": {
+    "accuracy": 0.7364
+   }
+  }
+ }
+}

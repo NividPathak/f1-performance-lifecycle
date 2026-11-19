@@ -19,3 +19,7 @@ M2_DATA = DATA / "milestone2"
 # Milestone 3 (naive bayes + decision trees)
 M3_IMG = IMG / "m3"
 M3_DATA = DATA / "milestone3"
+
+# Milestone 4 (regression + adaboost)
+M4_IMG = IMG / "m4"
+M4_DATA = DATA / "milestone4"

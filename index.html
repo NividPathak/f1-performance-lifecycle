@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=m3">
+<link rel="stylesheet" href="assets/style.css?v=m4">
 <link rel="stylesheet" href="assets/premium.css">
 </head>
 <body>
@@ -74,9 +74,10 @@
   <button data-tab="pca">PCA</button>
   <button data-tab="naivebayes">Naive Bayes</button>
   <button data-tab="dectrees">Decision Trees</button>
-  <button data-tab="svms">SVMs</button>
   <button data-tab="regression">Regression</button>
-  <button data-tab="nn">Neural Nets</button>
+  <button data-tab="adaboost">AdaBoost</button>
+  <button data-tab="gradientboosting">GradientBoosting</button>
+  <button data-tab="xgboost">XGBoost</button>
   <button data-tab="conclusions">Conclusions</button>
   <button data-tab="about">About Me</button>
 </nav>
@@ -113,9 +114,11 @@
 
       <p>A race result matters to way more people than the twenty drivers. Teams care first, because prize money is paid out by where you finish in the constructors' championship, so a slow stop or a bad tyre call can cost millions across a season, not just a couple of points on Sunday. Drivers care because their next contract depends on turning the car's pace into results. Sponsors and broadcasters want close, unpredictable racing (2021 Abu Dhabi is the extreme example), and circuits notice when a boring season like 2023, where Verstappen won 19 of 22, shows up in ticket sales. And fans put a lot of emotion into title fights that come down to exactly these details. For most of F1 history, explaining a race was left to commentators and journalists, so it was mostly expert opinion and good storytelling. That's changed now that a lot of the timing data is public. Lap times, pit stop durations, tyre compounds and track weather are all available through community APIs and open-source tools like FastF1. People have used them to look at things like how much pole is really worth or when the best pit window is, but usually one factor at a time. Grid position gets studied on its own way more than it gets studied alongside tyre strategy, pit stops, team strength and weather, even though all of those are happening in the same race. I want to look at them together, using every race from 2021 to 2023, and see how much each one actually contributes once the others are taken into account.</p>
 
-      <p>The site follows the data science lifecycle, one stage per tab. Stage one was collecting and cleaning: 1,320 driver-race rows with grid, qualifying, pit stops, tyres and weather, which is all on the Data Prep &amp; EDA tab. Before I try to predict anything, I want to see what structure is already in the data without telling a model what to look for, and that's what the unsupervised methods are for. Clustering groups drivers by how their seasons went, without telling it who drove for which team, to see if natural tiers show up and whether they follow the driver or the car. PCA takes the thirteen numbers recorded for each race result and finds the few underlying directions that explain most of the variation, which tells me which variables are basically saying the same thing and which ones carry new information. Both of those feed into the supervised tabs later on (Naive Bayes, decision trees, SVMs, regression and neural nets), since I'll know which features are redundant and which groups already exist, and I can check the models against patterns I've already seen. The idea is that every tab adds another piece of evidence to the same question instead of being its own separate exercise.</p>
+      <p>The site follows the data science lifecycle, one stage per tab. Stage one was collecting and cleaning: 1,320 driver-race rows with grid, qualifying, pit stops, tyres and weather, which is all on the Data Prep &amp; EDA tab. Before I try to predict anything, I want to see what structure is already in the data without telling a model what to look for, and that's what the unsupervised methods are for. Clustering groups drivers by how their seasons went, without telling it who drove for which team, to see if natural tiers show up and whether they follow the driver or the car. PCA takes the thirteen numbers recorded for each race result and finds the few underlying directions that explain most of the variation, which tells me which variables are basically saying the same thing and which ones carry new information. Both of those feed into the supervised tabs later on (Naive Bayes, decision trees, regression and boosting), since I'll know which features are redundant and which groups already exist, and I can check the models against patterns I've already seen. The idea is that every tab adds another piece of evidence to the same question instead of being its own separate exercise.</p>
 
       <p>There's also a bigger question sitting under all of this: how predictable is an F1 race before it even starts? If you only knew where everyone qualified and how their car had been going lately, how often could you call the result? Fans do this every weekend without thinking about it. You see a Red Bull on pole and assume the win's gone, or you see a Haas in Q3 and wonder if it can hang on to points. Betting odds and F1 Fantasy prices are basically a more formal version of the same guess. But F1 has plenty of days where that guess falls apart. Singapore 2023 is my favourite example: both Red Bulls got knocked out in Q2, Sainz won from pole, and Russell crashed out of a podium spot on the very last lap. Safety cars, rain, a slow stop or a reliability failure can flip a result that looked decided on Saturday. So part of this project is measuring how much of a race is locked in before the lights go out and how much is still up for grabs on Sunday. The Naive Bayes and Decision Trees tabs are my first real attempt at that, and honestly the gap between what the models predicted and what actually happened is just as interesting to me as the accuracy number.</p>
+
+      <p>It's also worth being honest about how little data I have compared to the teams. A modern F1 car carries hundreds of sensors streaming tyre temperatures, brake wear, fuel use and engine data back to the garage and the factory, and strategy engineers run huge numbers of race simulations before and during every Grand Prix to decide when to pit and how to react to a safety car. None of that is public. What fans like me get is the outside view: results, qualifying, pit stop timing, tyre compounds and track weather. That gap matters for this project. When my models top out somewhere around 70 to 80% accuracy, part of it is just how random racing is, but part of it is that the stuff that really separates a P9 from a P12 (how fast a tyre is dropping off on a long stint, or how much fuel a team is saving) isn't in the public data at all. So I try to be upfront about what my results can and can't say. It's a fan's view built from public data, not a team's view, and the interesting part for me is how much of the story you can still get out of that.</p>
 
       <div class="intro-photos">
         <figure>
@@ -875,14 +878,290 @@ confusion_matrix(y_test, pred, labels=CLASSES)</pre>
       <p>The biggest lesson was overfitting. A tree with no limits got 100% on 2021-22 and then did worse than the grid rule on 2023, because every season has its own random stuff. The simpler trees held up much better. For this kind of data, a small, readable tree is both easier to trust and actually more accurate, and the 500-tree random forest only beat Tree B by 2 points. If the question is just "top 10 or not", one depth-3 tree gets it right 79% of the time. Going forward I want to predict finishing position itself with regression (so a P8 vs P11 difference counts), and to add features that could help explain the middle of the field, like circuit type and weather.</p>
     </div>
   </section>
-  <section id="svms" class="tab-panel">
-    <div class="block"><h2>SVMs</h2><p class="muted">Not started yet.</p></div>
-  </section>
   <section id="regression" class="tab-panel">
-    <div class="block"><h2>Regression</h2><p class="muted">Not started yet.</p></div>
+    <div class="block">
+      <h2>Regression</h2>
+      <p class="muted">Two questions, two kinds of regression. How many places back will a driver finish (a number), and will they score points at all (yes or no)?</p>
+      <nav class="subnav" aria-label="Regression sections">
+        <button type="button" data-jump="reg-overview">(a) Overview</button>
+        <button type="button" data-jump="reg-prep">(b) Data Prep</button>
+        <button type="button" data-jump="reg-code">(c) Code</button>
+        <button type="button" data-jump="reg-results">(d) Results</button>
+        <button type="button" data-jump="reg-conclusions">(e) Conclusions</button>
+      </nav>
+    </div>
+
+    <div class="block" id="reg-overview">
+      <h3><span class="section-tag">(a)</span>Overview</h3>
+      <p><strong>Linear regression</strong> predicts a number. It fits the equation &ycirc; = b<sub>0</sub> + b<sub>1</sub>x<sub>1</sub> + b<sub>2</sub>x<sub>2</sub> + &hellip;, picking the coefficients b that make the squared gaps between predictions and real values as small as possible (least squares). Each coefficient has a really direct meaning: if x<sub>1</sub> goes up by 1 and everything else stays the same, the prediction moves by b<sub>1</sub>. It's used anywhere the answer is a quantity, like house prices, sales next month, or for me, finishing position. With one feature it's literally a line of best fit. With more features it's a flat plane in more dimensions.</p>
+      <p><strong>Logistic regression</strong> is for classification even though it has "regression" in the name. It starts the same way, with a linear score z = b<sub>0</sub> + b<sub>1</sub>x<sub>1</sub> + &hellip;, but a score like 3.7 or &minus;12 isn't a probability. So it pushes z through the <strong>sigmoid</strong> function, p = 1 / (1 + e<sup>&minus;z</sup>), which squashes any number into the range 0 to 1. A big positive z gives p close to 1, a big negative z gives p close to 0, and z = 0 gives exactly 0.5. To turn the probability into a class you pick a threshold, usually 0.5: if p &ge; 0.5 predict "yes", otherwise "no". Because z is linear, the model is really saying the <em>log-odds</em>, ln(p / (1 &minus; p)), go up in a straight line with each feature. That's why each coefficient becomes an <strong>odds ratio</strong> once you exponentiate it. It's fitted by maximum likelihood instead of least squares and is used for things like spam detection, medical diagnosis and credit approval.</p>
+      <p>So the big difference is what comes out. Linear regression gives an unbounded number and gets judged on how far off it is (RMSE, MAE, R&sup2;). Logistic regression gives a probability and a class and gets judged like any classifier (accuracy, confusion matrix). If you used linear regression on a 0/1 label, you'd get "probabilities" below 0 and above 1, and the sigmoid is what fixes that.</p>
+      <figure class="m2-fig">
+        <img src="assets/img/m4/reg_concept_linear_vs_logistic.png" alt="Left: scatter of finishing position against qualifying position with a straight regression line. Right: the same qualifying positions against a 0 or 1 top-ten outcome with an S-shaped logistic curve crossing 0.5 at qualifying P10.5" loading="lazy">
+        <figcaption>Both trained on 2021-22 with just qualifying position. Linear (left) predicts where you'll finish: about 2 + 0.69 places per qualifying spot. Logistic (right) predicts the chance of a top-10 finish, which drops below 50% from P10.5 back.</figcaption>
+      </figure>
+      <figure class="m2-fig">
+        <img src="assets/img/m4/reg_concept_sigmoid.png" alt="Sigmoid curve from 0 to 1 with a 0.5 threshold, showing Norris at Singapore 2023 with p equals 0.86 and Sargeant with p equals 0.13" loading="lazy">
+        <figcaption>From score to probability to class, with two real drivers from Singapore 2023. Norris (qualified P4, McLaren) scores z = 1.81 &rarr; p = 0.86 &rarr; predicted top 10 (he finished P2). Sargeant (P18, Williams) scores z = &minus;1.86 &rarr; p = 0.13 &rarr; predicted no points.</figcaption>
+      </figure>
+    </div>
+
+    <div class="block" id="reg-prep">
+      <h3><span class="section-tag">(b)</span>Data Prep</h3>
+      <p>Both models are supervised, so every row needs a <strong>label</strong>, the answer the model learns from. I used the same 1,300 labeled driver-races and the same features as the Naive Bayes and Decision Trees tabs, so the results can be compared directly. Each model needs a different kind of target though:</p>
+      <ul>
+        <li><strong>Linear regression</strong> needs a <strong>numeric target</strong>: <code>finish_position</code> (1 to 20). A driver who retired doesn't have a real finishing position, so DNFs are left out of the linear model. That leaves 731 training rows and 374 test rows.</li>
+        <li><strong>Logistic regression</strong> needs a <strong>two-class label</strong>: <code>scored_points</code>, 1 if the driver finished in the top 10 and 0 if not (including DNFs). Every row is used, 860 training and 440 test, with an exact 50/50 split, since 10 of every 20 cars score.</li>
+      </ul>
+      <p>The features are things you know before the race: <code>quali_position</code>, <code>grid_penalty</code> (grid minus quali), <code>team_form</code> and <code>driver_form</code> (average points per race over the previous 5 races). I left the actual <code>grid</code> column out on purpose. Grid is exactly quali plus penalty, so putting all three in would make one column a perfect copy of the other two. That's the same zero eigenvalue PCA found, and it makes the coefficients impossible to pin down. For logistic regression I also log-transformed both form columns, log(1 + form). Form is really skewed (lots of teams near 0, a couple on 15+), and the jump from 0 to 2 points a race matters way more than 14 to 16. Logistic regression assumes each feature moves the log-odds in a straight line, so without the log it underrated midfield teams (77.0% accuracy vs 79.3% with it).</p>
+      <h4>Labeled data</h4>
+      <p class="muted">The top six finishers of the 2022 Bahrain GP plus the three drivers who retired (both Red Bulls and Gasly). Their finish_position is blank (NaN), so they only appear in the logistic model.</p>
+      <div class="table-wrap"><table id="sample-reg-labeled" class="sample-table"></table></div>
+      <h4>Training and testing sets</h4>
+      <p>Same split as Parts 2 and 3: train on <strong>2021-22</strong>, test on <strong>all of 2023</strong>. The two sets have to be <strong>disjoint</strong> (no row in both), because a model scored on rows it already saw is just being graded on its memory. Splitting by season also keeps whole races together, so the model can't learn part of a race and get tested on the rest, and it's the realistic setup: learn from the past, predict next season. Zero rows overlap.</p>
+      <figure class="m2-fig">
+        <img src="assets/img/m3/split_overview.png" alt="Timeline of races, 2021-22 as training and 2023 as testing" loading="lazy">
+        <figcaption>The same season split used on every supervised tab.</figcaption>
+      </figure>
+      <h4>Training set</h4>
+      <p class="muted">Six random 2021-22 rows with the model inputs and both targets.</p>
+      <div class="table-wrap"><table id="sample-reg-train" class="sample-table"></table></div>
+      <h4>Testing set</h4>
+      <p class="muted">Six random 2023 rows. The targets are only used to score the predictions.</p>
+      <div class="table-wrap"><table id="sample-reg-test" class="sample-table"></table></div>
+      <p>Data used:</p>
+      <ul class="source-list">
+        <li><a href="data/milestone4/regression_data.csv">regression_data.csv</a>: all 1,300 rows with IDs, features and both targets.</li>
+        <li><a href="data/milestone4/reg_train.csv">reg_train.csv</a> (860 rows) and <a href="data/milestone4/reg_test.csv">reg_test.csv</a> (440 rows).</li>
+      </ul>
+    </div>
+
+    <div class="block" id="reg-code">
+      <h3><span class="section-tag">(c)</span>Code</h3>
+      <p>Python with scikit-learn: <a href="code/regression.py">code/regression.py</a> (<a href="https://github.com/NividPathak/f1-performance-lifecycle/blob/master/code/regression.py" target="_blank" rel="noopener">on GitHub</a>). It builds both targets, fits LinearRegression and LogisticRegression, compares against a grid-only baseline and the Part 3 Naive Bayes, and makes every figure on this tab. The main part:</p>
+<pre class="code">lin = LinearRegression().fit(lin_train[LIN_FEATURES], lin_train["finish_position"])
+pred = lin.predict(lin_test[LIN_FEATURES])
+print(mean_absolute_error(lin_test["finish_position"], pred))
+print(r2_score(lin_test["finish_position"], pred))
+
+logit = LogisticRegression(max_iter=5000).fit(train[LOG_FEATURES], y_train)
+p_test = logit.predict_proba(test[LOG_FEATURES])[:, 1]
+log_pred = (p_test >= 0.5).astype(int)
+print(np.exp(logit.coef_[0]))</pre>
+      <p>To rerun: <code>python code/prep_supervised.py</code> then <code>python code/naive_bayes.py</code> (for the NB comparison) then <code>python code/regression.py</code>.</p>
+    </div>
+
+    <div class="block" id="reg-results">
+      <h3><span class="section-tag">(d)</span>Results</h3>
+      <div class="stat-row">
+        <div><b>2.32</b><span>places, mean absolute error (linear)</span></div>
+        <div><b>0.64</b><span>R&sup2; on 2023 (grid alone: 0.49)</span></div>
+        <div><b>79.3%</b><span>logistic accuracy, top 10 or not</span></div>
+        <div><b>0.825</b><span>odds ratio per qualifying place</span></div>
+      </div>
+
+      <h4>Linear regression: predicting finishing position</h4>
+      <p>On the 374 drivers who finished a race in 2023, the model is off by <strong>2.32 places</strong> on average (MAE), with an <strong>RMSE of 3.07</strong> (RMSE punishes the big misses more). <strong>R&sup2; is 0.64</strong>, so the four features explain about 64% of the variation in where people finish. For comparison, a line through grid position alone gets MAE 2.79 and R&sup2; 0.49, so team and driver form add a lot on top of the grid. Training R&sup2; was 0.66, almost the same, so it isn't overfitting.</p>
+      <figure class="m2-fig">
+        <img src="assets/img/m4/reg_pred_vs_actual.png" alt="Scatter plot of predicted against actual finishing position for 2023 finishers in team colours, clustered around the diagonal" loading="lazy">
+        <figcaption>Predicted vs actual for every 2023 finisher, dots in team colours. The dashed line is a perfect prediction. Red Bulls cluster in the top left. Some predictions fall below P1, which shows a straight line doesn't know positions stop at 1.</figcaption>
+      </figure>
+      <p>The plot shows the model's main weakness. It plays it safe and pulls predictions toward the middle. Drivers who actually finished on the podium finished about 2 to 3 places better than predicted, and drivers who finished P15 to P20 finished 3 to 5 places <em>worse</em>. A straight line through noisy data does this naturally, because the extremes get averaged in with everyone else, and the back of the field is where random stuff like damage, slow stops and lapped traffic piles up.</p>
+      <figure class="m2-fig">
+        <img src="assets/img/m4/reg_residuals.png" alt="Bar chart of average residual by actual finishing position, negative for P1 to P11 and positive for P12 to P20, growing toward the back" loading="lazy">
+        <figcaption>Average miss (actual minus predicted) grouped by actual finishing position. Negative = finished better than predicted.</figcaption>
+      </figure>
+      <h4>What the coefficients mean</h4>
+      <p>The fitted equation is: finish = 5.09 + 0.520 &times; quali + 0.207 &times; penalty &minus; 0.205 &times; team form &minus; 0.067 &times; driver form. Two of them in plain words:</p>
+      <ul>
+        <li><strong>quali_position = +0.520.</strong> Every place further back you qualify, with everything else the same, you're predicted to finish about half a place further back. It's 0.52 and not 1 because races shuffle the order. Faster cars that qualified badly move forward and slower cars that qualified well drop back.</li>
+        <li><strong>team_form = &minus;0.205.</strong> Every extra point per race your team has been scoring lately moves your predicted finish about 0.2 places <em>forward</em>, from the same qualifying spot. A front-runner averaging 15 points vs a backmarker averaging 0.5 works out to about 3 places on Sunday, even if they line up next to each other. That's the car's race pace showing up beyond its one-lap pace.</li>
+      </ul>
+      <p>The grid penalty coefficient (+0.207) was the one that surprised me. A place lost to a penalty only costs about 0.2 finishing places, compared to 0.52 for a place lost in qualifying. That makes sense when you think about it: a car with an engine penalty still has the pace of where it qualified, so it mostly carves back through. Scaled to standard deviations, qualifying is by far the biggest effect (+2.99 places per SD), then team form (&minus;1.10).</p>
+      <figure class="m2-fig">
+        <img src="assets/img/m4/reg_coefficients.png" alt="Bar chart of linear regression coefficients per standard deviation with raw values labelled" loading="lazy">
+        <figcaption>Coefficients rescaled to "per standard deviation" so they can be compared, with the raw per-unit values in brackets. Positive = predicted to finish further back.</figcaption>
+      </figure>
+
+      <h4>Logistic regression: top 10 or not</h4>
+      <p>On the 440 driver-races of 2023, logistic regression gets <strong>79.3%</strong> right (77.4% on training). It's evenly balanced: 174 of 220 points finishes caught and 175 of 220 non-scores, so it isn't leaning on one class. The grid-only rule ("starts in the top 10, scores") gets 73.6%.</p>
+      <figure class="m2-fig">
+        <img src="assets/img/m4/reg_logit_confusion.png" alt="2 by 2 confusion matrix for logistic regression: 174 top-ten finishers and 175 non-scorers predicted correctly" loading="lazy">
+        <figcaption>Logistic regression's confusion matrix on 2023. Rows are what happened, columns are what it predicted.</figcaption>
+      </figure>
+      <p><strong>What a coefficient means for the odds.</strong> The quali_position coefficient is &minus;0.1925, and e<sup>&minus;0.1925</sup> = <strong>0.825</strong>. So every place further back you qualify multiplies your <em>odds</em> of a top-10 finish by 0.825, a 17.5% drop per place, with everything else held the same. Over five places that's 0.825<sup>5</sup> = 0.38, so the odds fall by about 62%. A grid penalty place only multiplies the odds by 0.939 (about 6% per place), which matches what linear regression found: penalty places hurt much less than qualifying places. Team form is on a log scale, so its effect is about doubling. Every time (1 + team form) doubles, for example going from 1 to 3 points a race, the odds go up by 2<sup>0.395</sup> = 1.31, about 31%.</p>
+      <figure class="m2-fig">
+        <img src="assets/img/m4/reg_logit_curves.png" alt="Three curves of the probability of a top-ten finish against qualifying position for backmarker, midfield and front-running teams" loading="lazy">
+        <figcaption>What the fitted model predicts for three kinds of team. A front-runner still has better than even odds of scoring from P14, while a backmarker drops below 50% from P8.</figcaption>
+      </figure>
+
+      <h4>Logistic regression vs Naive Bayes (Part 3)</h4>
+      <p>On the same two-class question and the same 2023 test set, multinomial Naive Bayes got 80.0%, so on accuracy they're basically tied. To make it really fair I also gave logistic regression NB's exact inputs (the 19 one-hot bins), and it got 80.5%. The real difference is in the <strong>probabilities</strong>. Log loss measures how good the probabilities are, and lower is better. Logistic regression gets 0.476 and NB gets 0.573. The calibration plot shows why. When NB says 3% the real rate is about 14%, and when it says 97% the real rate is about 85%. It's overconfident because it multiplies team form and driver form as if they were independent evidence, when they mostly say the same thing (the "naive" problem I ran into at Singapore on the NB tab). Logistic regression learns the features <em>together</em>, so overlapping features share the credit and its probabilities sit close to the diagonal. If I wanted to actually use these probabilities, say for F1 Fantasy picks, I'd trust logistic regression's much more.</p>
+      <figure class="m2-fig">
+        <img src="assets/img/m4/reg_logit_vs_nb.png" alt="Left: accuracy bars for grid rule, logistic with raw form, multinomial NB, logistic regression and logistic on NB's bins with log loss values. Right: calibration curves showing logistic regression closer to the diagonal than Naive Bayes" loading="lazy">
+        <figcaption>Left: accuracy and log loss on 2023. Right: calibration, where the model's predicted probability is grouped into bins and compared to how often those drivers actually finished top 10.</figcaption>
+      </figure>
+    </div>
+
+    <div class="block" id="reg-conclusions">
+      <h3><span class="section-tag">(e)</span>Conclusions</h3>
+      <p>Linear regression put actual numbers on things I'd only seen as patterns before. From the same qualifying spot, a front-running car is worth about 3 places on Sunday over a backmarker, and every qualifying place costs about half a finishing place. Penalty places only cost about a fifth of a place, because a fast car with an engine penalty is still a fast car. Using only pre-race info, the model gets within about 2.3 places of where a finisher ends up, and explains 64% of the variation in finishing position. It's weakest at the extremes, where it underrates dominant wins and doesn't see the bad afternoons coming at the back.</p>
+      <p>Logistic regression answered "will they score?" correctly 79% of the time and turned qualifying into a clean rule of thumb: each place back cuts the odds of points by about 17%. It tied Naive Bayes on accuracy but gave much more honest probabilities, which taught me that accuracy alone can hide a big difference between models. It also taught me to check assumptions. Logistic regression only did well once I log-transformed the form features, because the step from a backmarker to a midfield team matters much more than the step from good to great. The next tab looks at whether boosting lots of tiny trees can do better than a single model.</p>
+    </div>
   </section>
-  <section id="nn" class="tab-panel">
-    <div class="block"><h2>Neural Networks</h2><p class="muted">Not started yet.</p></div>
+
+  <section id="adaboost" class="tab-panel">
+    <div class="block">
+      <h2>AdaBoost</h2>
+      <p class="muted">What if instead of one decision tree you built hundreds of one-question trees, each one focused on the drivers the earlier ones got wrong? Does that beat the Part 3 trees at calling podium, points or nothing?</p>
+      <nav class="subnav" aria-label="AdaBoost sections">
+        <button type="button" data-jump="ada-overview">(a) Overview</button>
+        <button type="button" data-jump="ada-prep">(b) Data Prep</button>
+        <button type="button" data-jump="ada-code">(c) Code</button>
+        <button type="button" data-jump="ada-results">(d) Results</button>
+        <button type="button" data-jump="ada-conclusions">(e) Conclusions</button>
+      </nav>
+    </div>
+
+    <div class="block" id="ada-overview">
+      <h3><span class="section-tag">(a)</span>Overview</h3>
+      <p><strong>Ensembles</strong> combine lots of weak models into one stronger one, and there are two main ways to do it. <strong>Bagging</strong> (like a random forest) trains many full trees <em>in parallel</em>, each on a random resample of the data, and averages their votes equally. The trees don't know about each other, and the averaging mostly cuts down variance (overfitting). <strong>Boosting</strong> builds models <em>one after another</em>. Each new model is trained to focus on the rows the earlier ones got wrong, and at the end they vote, but not equally: better models get a bigger say. Boosting mostly cuts down bias, slowly turning a bunch of weak rules into a strong one.</p>
+      <figure class="m2-fig">
+        <img src="assets/img/m4/ada_concept_bagging_vs_boosting.png" alt="Diagram comparing bagging, where three full trees are trained in parallel on random samples and averaged, with boosting, where three stumps are trained in sequence with reweighting between them and combined by a weighted vote" loading="lazy">
+        <figcaption>Bagging builds independent trees side by side and averages them. Boosting builds stumps in a chain, reweighting the data after each one, then takes a weighted vote.</figcaption>
+      </figure>
+      <p><strong>AdaBoost</strong> (adaptive boosting) is the original boosting algorithm, and it usually uses <strong>decision stumps</strong> as the weak learner. A stump is a decision tree with only one split, so it asks a single question like "qualified P9 or better?" and that's it. On its own a stump is barely better than guessing, which is the point. Here's how AdaBoost works, one round at a time:</p>
+      <ol>
+        <li>Every training row starts with the same weight, 1/n.</li>
+        <li>Fit a stump using those weights, so rows with bigger weights matter more when picking the split.</li>
+        <li>Work out its weighted error e (the total weight of the rows it got wrong) and give it a say, <strong>&alpha; = &frac12; ln((1 &minus; e) / e)</strong>. A stump with low error gets a big &alpha;. A stump that's no better than a coin flip (e = 0.5) gets &alpha; = 0, so no say at all. With 3 classes scikit-learn uses the SAMME version, &alpha; = ln((1 &minus; e) / e) + ln(K &minus; 1), where random guessing is e = 2/3.</li>
+        <li><strong>Reweight the rows</strong>: multiply the weight of every row the stump got wrong by e<sup>&alpha;</sup>, shrink the ones it got right, then rescale so they add to 1. Now the hard rows count for more.</li>
+        <li>Repeat for as many rounds as you choose (n_estimators).</li>
+      </ol>
+      <p>To predict, every stump votes for a class and its vote counts &alpha; times, so the final answer is the class with the biggest total: sign(&alpha;<sub>1</sub>h<sub>1</sub>(x) + &alpha;<sub>2</sub>h<sub>2</sub>(x) + &hellip;) in the two-class case. The <strong>learning rate</strong> shrinks every &alpha;, which makes each stump count for less, so you need more rounds, but it usually overfits less.</p>
+      <figure class="m2-fig">
+        <img src="assets/img/m4/ada_concept_rounds.png" alt="Four panels of 42 real driver-races plotted by grid and team form; dot size shows weight. Each of the first three rounds draws one stump split, misclassified dots grow in the next round, and the last panel shows the regions from the weighted vote" loading="lazy">
+        <figcaption>Three rounds of AdaBoost done by hand on 42 real 2021-22 driver-races (top 10 or not, using grid and team form). Round 1 splits at grid 12.5 and misses 4 drivers, so those dots grow for round 2. Round 2 focuses on them, Round 3 on what's still wrong, and each stump's &alpha; shrinks as the leftover rows get harder.</figcaption>
+      </figure>
+      <figure class="m2-fig">
+        <img src="assets/img/m4/ada_concept_alpha.png" alt="Curves of stump weight alpha against stump error for two classes and for three classes, both falling to zero at random guessing" loading="lazy">
+        <figcaption>How a stump's error turns into its say. Below random guessing, &alpha; is positive and grows fast as the error drops.</figcaption>
+      </figure>
+    </div>
+
+    <div class="block" id="ada-prep">
+      <h3><span class="section-tag">(b)</span>Data Prep</h3>
+      <p>AdaBoost is supervised, so it needs <strong>labeled data</strong>. I used the same three-class label as the Decision Trees tab (<strong>Podium</strong> P1-P3, <strong>Points</strong> P4-P10, <strong>No points</strong> including DNFs), the same 1,300 driver-races and the same eight features (five pre-race plus three strategy), so it's a straight comparison with the Part 3 trees.</p>
+      <h4>Labeled data</h4>
+      <p class="muted">First eight drivers of the 2022 Bahrain GP with their raw features, team and label.</p>
+      <div class="table-wrap"><table id="sample-ada-labeled" class="sample-table"></table></div>
+      <p><strong>Turning the team into numbers.</strong> Scikit-learn's AdaBoostClassifier only takes numbers, but the team (<code>constructor_name</code>) is text. I didn't want to just number the teams 1 to 10, because then a stump could ask "team &le; 4.5?", which would treat the alphabetical order of team names as if it meant something. Instead I <strong>one-hot encoded</strong> it: 10 new columns, one per team, where a row gets a 1 in its own team's column and 0 everywhere else. Now a stump can ask a sensible question like "is this a Ferrari?". All the other features were already numeric, so the final input is 8 + 10 = <strong>18 columns</strong>. Stumps don't care about scale, so no standardizing was needed.</p>
+      <h4>One-hot encoding step</h4>
+      <p class="muted">The same eight drivers: constructor_name on the left becomes the 10 constructor_ columns on the right. Exactly one 1 per row.</p>
+      <div class="table-wrap"><table id="sample-ada-encoded" class="sample-table"></table></div>
+      <h4>Training and testing sets</h4>
+      <p>Same split again: <strong>2021-22 for training (860 rows)</strong> and <strong>2023 for testing (440 rows)</strong>. They have to be <strong>disjoint</strong> because a boosted model can memorise training rows really well (each round literally focuses on the ones it got wrong), so testing on any of those rows would make it look way better than it is. I also needed a third piece for tuning. To choose the number of rounds and the learning rate, I used 5-fold cross-validation <em>inside</em> 2021-22, with folds split by race, so the 2023 test set was only used once, for the final score.</p>
+      <figure class="m2-fig">
+        <img src="assets/img/m3/split_overview.png" alt="Timeline of races, 2021-22 as training and 2023 as testing" loading="lazy">
+        <figcaption>Same season split as every other supervised tab. Tuning happens only inside the blue part.</figcaption>
+      </figure>
+      <h4>Training set</h4>
+      <p class="muted">Six random 2021-22 rows after encoding: 8 numeric features, 10 one-hot team columns and the label.</p>
+      <div class="table-wrap"><table id="sample-ada-train" class="sample-table"></table></div>
+      <h4>Testing set</h4>
+      <p class="muted">Six random 2023 rows in the same format.</p>
+      <div class="table-wrap"><table id="sample-ada-test" class="sample-table"></table></div>
+      <p>Data used:</p>
+      <ul class="source-list">
+        <li><a href="data/milestone3/labeled_data.csv">labeled_data.csv</a>: the labeled data before encoding (shared with Part 3).</li>
+        <li><a href="data/milestone4/ada_train.csv">ada_train.csv</a> (860 rows) and <a href="data/milestone4/ada_test.csv">ada_test.csv</a> (440 rows): the encoded sets AdaBoost used.</li>
+      </ul>
+    </div>
+
+    <div class="block" id="ada-code">
+      <h3><span class="section-tag">(c)</span>Code</h3>
+      <p>Python with scikit-learn: <a href="code/adaboost.py">code/adaboost.py</a> (<a href="https://github.com/NividPathak/f1-performance-lifecycle/blob/master/code/adaboost.py" target="_blank" rel="noopener">on GitHub</a>). It one-hot encodes the team, tunes the learning rate and number of rounds with grouped cross-validation, fits the final AdaBoostClassifier, compares it with the Part 3 trees, and makes every figure on this tab, including the hand-rolled 3-round example. The main part:</p>
+<pre class="code">onehot = pd.get_dummies(df["constructor_name"], prefix="constructor").astype(int)
+X = pd.concat([df[FEATURES], onehot], axis=1)
+
+for lr in [0.05, 0.1, 0.2, 0.5, 1.0]:
+    for a, b in GroupKFold(n_splits=5).split(X_train, y_train, races):
+        m = AdaBoostClassifier(DecisionTreeClassifier(max_depth=1), n_estimators=400, learning_rate=lr)
+        m.fit(X_train.iloc[a], y_train.iloc[a])
+        staged = list(m.staged_score(X_train.iloc[b], y_train.iloc[b]))
+
+ada = AdaBoostClassifier(DecisionTreeClassifier(max_depth=1), n_estimators=281, learning_rate=0.2)
+ada.fit(X_train, y_train)
+confusion_matrix(y_test, ada.predict(X_test), labels=CLASSES)</pre>
+      <p>To rerun: <code>python code/prep_supervised.py</code>, <code>python code/decision_tree.py</code> (for the comparison), then <code>python code/adaboost.py</code>.</p>
+    </div>
+
+    <div class="block" id="ada-results">
+      <h3><span class="section-tag">(d)</span>Results</h3>
+      <div class="stat-row">
+        <div><b>69.8%</b><span>AdaBoost accuracy on 2023</span></div>
+        <div><b>71.4%</b><span>Tree B from Part 3, same features</span></div>
+        <div><b>281</b><span>stumps, learning rate 0.2 (picked by CV)</span></div>
+        <div><b>96.8%</b><span>right or one class off</span></div>
+      </div>
+
+      <h4>Tuning rounds and learning rate</h4>
+      <p>I tried five learning rates (0.05, 0.1, 0.2, 0.5 and 1.0) and up to 400 rounds each, scoring every number of rounds with 5-fold cross-validation on 2021-22. The curves show the classic boosting pattern. Accuracy shoots up over the first 20 or so stumps as the obvious splits get found, then flattens out, with lots of wiggle from round to round. Small learning rates (0.05) climb slowly and need hundreds of rounds. Big ones (0.5 and 1.0) jump up fast but level off lower and get noisier, and 0.5 slowly drifts down after about 100 rounds, because every stump gets a big say and the model starts chasing individual drivers. The best combination was <strong>learning rate 0.2 with 281 stumps</strong> at 71.0% validation accuracy, but honestly anything from 0.1 to 0.5 with more than about 100 rounds landed within a point or two of that.</p>
+      <figure class="m2-fig">
+        <img src="assets/img/m4/ada_tuning.png" alt="Line chart of cross-validated accuracy against number of boosting rounds for five learning rates, rising steeply in the first 20 rounds and flattening near 0.70, with the best point at 281 rounds and learning rate 0.2" loading="lazy">
+        <figcaption>Validation accuracy (5-fold CV inside 2021-22, folds split by race) as stumps are added, one line per learning rate. The white dot is the setting I used.</figcaption>
+      </figure>
+
+      <h4>Confusion matrix and accuracy</h4>
+      <p>The tuned model scored <strong>69.8%</strong> on 2023 (72.3% on training). It caught 40 of the 66 podiums, 87 of the 154 points finishes and 180 of the 220 no-scores, and like every other model it almost never misses badly: 96.8% of predictions are right or one class off. Next to Tree B, the pattern is nearly the same in every cell. AdaBoost just gets a few fewer right in each row.</p>
+      <figure class="m2-fig">
+        <img src="assets/img/m4/ada_confusion.png" alt="Two 3 by 3 confusion matrices side by side, AdaBoost at 69.8 percent and Tree B at 71.4 percent, with very similar patterns" loading="lazy">
+        <figcaption>AdaBoost (left) and Tree B from Part 3 (right) on the same 440 driver-races from 2023.</figcaption>
+      </figure>
+
+      <h4>What the stumps asked</h4>
+      <p>The first few stumps read like a fan's checklist, and it's nice to see them get less important as the rounds go on:</p>
+      <div class="table-wrap">
+        <table class="sample-table">
+          <thead><tr><th>round</th><th>question</th><th>&alpha;</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>quali &le; 9.5 (made Q3?)</td><td>0.237</td></tr>
+            <tr><td>2</td><td>team form &le; 4.55</td><td>0.192</td></tr>
+            <tr><td>3</td><td>quali &le; 12.5</td><td>0.201</td></tr>
+            <tr><td>4</td><td>quali &le; 5.5</td><td>0.178</td></tr>
+            <tr><td>5</td><td>quali &le; 4.5</td><td>0.142</td></tr>
+            <tr><td>6</td><td>quali &le; 4.5</td><td>0.142</td></tr>
+            <tr><td>7</td><td>driver form &le; 2.27</td><td>0.182</td></tr>
+            <tr><td>8</td><td>quali &le; 5.5</td><td>0.129</td></tr>
+            <tr><td>9</td><td>grid &le; 3.5</td><td>0.138</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The &alpha; values are small because the learning rate (0.2) shrinks each one. The same question can come back in a later round (quali &le; 4.5 twice) because the row weights have changed in between, so the "best" split for the reweighted data is different. Over all 281 rounds, though, something weird happens. <strong>231 of the 281 stumps split on team form</strong>, at more and more specific cut points. Team form takes a lot of slightly different values (it's an average over the last 5 races), so later rounds keep finding tiny team-form slices that happen to fix a few training rows. That's boosting starting to memorise, and it's probably why AdaBoost scored 71.0% in cross-validation but 69.8% on 2023. Also, <strong>no stump ever split on a one-hot team column</strong>. Taking them out gives exactly the same 69.8%. Team form already says what the team name would.</p>
+      <figure class="m2-fig">
+        <img src="assets/img/m4/ada_stumps.png" alt="Bar chart of the weight alpha for each of the first 30 stumps, coloured by the feature it split on: qualifying dominates early rounds and team form takes over later" loading="lazy">
+        <figcaption>The first 30 stumps, coloured by the feature each one split on. Qualifying does the heavy lifting early, then team form takes over.</figcaption>
+      </figure>
+
+      <h4>AdaBoost vs the Part 3 decision trees</h4>
+      <p>Same label, same features, same test set. <strong>Tree B is still the best at 71.4%</strong>. AdaBoost with all 8 features plus the team columns got 69.8%, so the single depth-3 tree beat 281 boosted stumps by <strong>1.6 points</strong>, about 7 more correct calls out of 440. On pre-race features only, AdaBoost (68.4%, 84 stumps) edged out Tree A (68.0%) by just 0.4 points, about 2 drivers. Both gaps are tiny, and a different season could easily flip them. The random forest from Part 3 (73.4%) is still the ceiling, so ensembles <em>can</em> do a bit better on this data. AdaBoost with stumps just isn't the one that gets there.</p>
+      <figure class="m2-fig">
+        <img src="assets/img/m4/ada_vs_tree.png" alt="Bar chart: Tree A 68.0, AdaBoost pre-race 68.4, Tree B 71.4, AdaBoost all features 69.8, random forest 73.4 percent" loading="lazy">
+        <figcaption>AdaBoost next to the Part 3 tree with the same features, plus the random forest ceiling check.</figcaption>
+      </figure>
+    </div>
+
+    <div class="block" id="ada-conclusions">
+      <h3><span class="section-tag">(e)</span>Conclusions</h3>
+      <p>Boosting hundreds of one-question stumps ended up about as good as one small tree, 69.8% vs 71.4%, and a bit worse in this case. I think the reason is actually about F1. The signal in this data is simple and strong (qualifying, then the car's form), and a depth-3 tree already captures it. Once those big splits are used up, what's left is mostly race-day randomness: retirements, safety cars, a botched stop. AdaBoost's whole thing is to keep focusing on the rows it gets wrong, but in a race the rows you get wrong are often the ones that <em>can't</em> be predicted, like a crash from P3. So the later stumps end up chasing noise in team form instead of finding new patterns.</p>
+      <p>Even so, AdaBoost confirmed the same story as every other method on this site. The first stumps it picked were made Q3, team form, top-5 qualifying and a top-3 grid slot, which is basically the checklist a fan uses before a race. The team name added nothing beyond team form. For my project, the lesson is that a fancier model doesn't automatically win. On data with this much randomness, the simple, readable models are about as good as it gets with what's public, and the real gains would come from better data (like qualifying lap time gaps or long-run pace) rather than a bigger model.</p>
+    </div>
+  </section>
+  <section id="gradientboosting" class="tab-panel">
+    <div class="block"><h2>GradientBoosting</h2><p class="muted">Not started yet.</p></div>
+  </section>
+  <section id="xgboost" class="tab-panel">
+    <div class="block"><h2>XGBoost</h2><p class="muted">Not started yet.</p></div>
   </section>
   <section id="conclusions" class="tab-panel">
     <div class="block"><h2>Conclusions</h2><p class="muted">Not started yet.</p></div>
@@ -916,12 +1195,12 @@ confusion_matrix(y_test, pred, labels=CLASSES)</pre>
 <script src="assets/vendor_chart.min.js"></script>
 <script src="assets/intro.js"></script>
 <script type="module" src="assets/hero3d.js"></script>
-<script src="assets/script.js?v=m3"></script>
+<script src="assets/script.js?v=m4"></script>
 <script src="assets/motion.js"></script>
 <script src="assets/track.js"></script>
 <script src="assets/charts.js"></script>
 <script src="assets/calendar.js"></script>
-<script src="assets/samples.js?v=m3"></script>
+<script src="assets/samples.js?v=m4"></script>
 
 </body>
 </html>
