@@ -4,7 +4,7 @@ Course project for Data Science Lifecycle at CU Boulder. The question: how much 
 
 Live site: https://nividpathak.github.io/f1-performance-lifecycle/
 
-Done so far: Introduction, Data Prep & EDA (Milestone 1), Clustering and PCA (Milestone 2), and Naive Bayes and Decision Trees (Milestone 3). The other tabs get filled in as the course goes on.
+Done so far: Introduction, Data Prep & EDA (Milestone 1), Clustering and PCA (Milestone 2), Naive Bayes and Decision Trees (Milestone 3), and Regression and AdaBoost (Milestone 4). The other tabs get filled in as the course goes on.
 
 ## Data
 
@@ -35,12 +35,14 @@ data/milestone2/            clustering + PCA inputs, assignments, scores, result
 assets/img/m2/              clustering + PCA figures
 data/milestone3/            labeled data, 2021-22 train / 2023 test split, NB + tree results
 assets/img/m3/              naive bayes + decision tree figures
-code/                       fetch, clean, chart-prep, clustering, PCA, NB and tree scripts
+data/milestone4/            regression + adaboost inputs, encoded sets, results
+assets/img/m4/              regression + adaboost figures
+code/                       fetch, clean, chart-prep, clustering, PCA, NB, tree, regression and boosting scripts
 ```
 
 ## Rebuilding the data
 
-Scripts find their files through `code/paths.py`, so run them from anywhere. You need Python 3 with `pandas`, `numpy`, and `matplotlib`, plus `fastf1` for the FastF1 scripts and `scikit-learn` and `scipy` for Milestones 2 and 3.
+Scripts find their files through `code/paths.py`, so run them from anywhere. You need Python 3 with `pandas`, `numpy`, and `matplotlib`, plus `fastf1` for the FastF1 scripts and `scikit-learn` and `scipy` for Milestones 2 to 4.
 
 ```bash
 python code/fetch_jolpica.py            # results + qualifying -> data/raw_pulls/
@@ -56,6 +58,8 @@ python code/prep_supervised.py          # label + form features + season split
 python code/naive_bayes.py              # multinomial + bernoulli NB
 python code/decision_tree.py            # three trees + pruning + overfitting check
 python code/extra_features.py           # do 6 more pre-race features help?
+python code/regression.py               # linear (finish position) + logistic (top 10)
+python code/adaboost.py                 # adaboost with stumps, tuned by grouped CV
 ```
 
 The raw pulls are already committed, so you only need `build_dataset.py` onward to regenerate what the site uses.

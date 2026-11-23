@@ -39,8 +39,8 @@ c = c.merge(circ[["circuit_id", "season", "circuit_shuffle"]], on=["circuit_id",
 c["circuit_shuffle"] = c["circuit_shuffle"].fillna(c.loc[c["season"] == 2021, "abs_change"].mean())
 
 NEW = ["team_pos_form", "team_dnf_rate", "driver_pos_form", "driver_gain_form", "teammate_gap", "circuit_shuffle"]
-d = pd.read_csv(M3_DATA / "labeled_data.csv").merge(c[["season", "round", "driver_code"] + NEW],
-                                                    on=["season", "round", "driver_code"])
+keys = ["season", "round", "driver_code"]
+d = pd.read_csv(M3_DATA / "labeled_data.csv").merge(c[keys + NEW], on=keys)
 d["driver_pos_form"] = d["driver_pos_form"].fillna(d["team_pos_form"])
 d["driver_gain_form"] = d["driver_gain_form"].fillna(0)
 

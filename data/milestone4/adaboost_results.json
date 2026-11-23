@@ -1,0 +1,180 @@
+{
+ "all": {
+  "learning_rate": 0.2,
+  "n_estimators": 281,
+  "cv_acc": 0.7096,
+  "train_acc": 0.7233,
+  "test_acc": 0.6977,
+  "within_one": 0.9682,
+  "cm": [
+   [
+    40,
+    21,
+    5
+   ],
+   [
+    11,
+    87,
+    56
+   ],
+   [
+    9,
+    31,
+    180
+   ]
+  ],
+  "cv_best_by_rate": {
+   "0.05": 0.6989,
+   "0.1": 0.7047,
+   "0.2": 0.7096,
+   "0.5": 0.706,
+   "1.0": 0.6961
+  }
+ },
+ "pre_race": {
+  "learning_rate": 0.2,
+  "n_estimators": 84,
+  "cv_acc": 0.6931,
+  "train_acc": 0.7012,
+  "test_acc": 0.6841,
+  "within_one": 0.9705,
+  "cm": [
+   [
+    37,
+    24,
+    5
+   ],
+   [
+    11,
+    78,
+    65
+   ],
+   [
+    8,
+    26,
+    186
+   ]
+  ],
+  "cv_best_by_rate": {
+   "0.05": 0.6881,
+   "0.1": 0.6929,
+   "0.2": 0.6931,
+   "0.5": 0.6915,
+   "1.0": 0.6929
+  }
+ },
+ "all_no_team": {
+  "test_acc": 0.6977
+ },
+ "trees": {
+  "A": 0.6795,
+  "B": 0.7136,
+  "C": 0.6682
+ },
+ "ceiling": {
+  "Random forest, pre-race": 0.6955,
+  "Gradient boosting, pre-race": 0.6977,
+  "Random forest, all 8": 0.7341,
+  "Gradient boosting, all 8": 0.7318
+ },
+ "first_stumps": [
+  {
+   "round": 1,
+   "feature": "quali_position",
+   "threshold": 9.5,
+   "alpha": 0.2373
+  },
+  {
+   "round": 2,
+   "feature": "team_form",
+   "threshold": 4.55,
+   "alpha": 0.1917
+  },
+  {
+   "round": 3,
+   "feature": "quali_position",
+   "threshold": 12.5,
+   "alpha": 0.2007
+  },
+  {
+   "round": 4,
+   "feature": "quali_position",
+   "threshold": 5.5,
+   "alpha": 0.1779
+  },
+  {
+   "round": 5,
+   "feature": "quali_position",
+   "threshold": 4.5,
+   "alpha": 0.1419
+  },
+  {
+   "round": 6,
+   "feature": "quali_position",
+   "threshold": 4.5,
+   "alpha": 0.1424
+  },
+  {
+   "round": 7,
+   "feature": "driver_form",
+   "threshold": 2.266,
+   "alpha": 0.1823
+  },
+  {
+   "round": 8,
+   "feature": "quali_position",
+   "threshold": 5.5,
+   "alpha": 0.1289
+  },
+  {
+   "round": 9,
+   "feature": "grid",
+   "threshold": 3.5,
+   "alpha": 0.138
+  },
+  {
+   "round": 10,
+   "feature": "team_form",
+   "threshold": 8.917,
+   "alpha": 0.1212
+  },
+  {
+   "round": 11,
+   "feature": "team_form",
+   "threshold": 8.917,
+   "alpha": 0.1139
+  },
+  {
+   "round": 12,
+   "feature": "quali_position",
+   "threshold": 7.5,
+   "alpha": 0.1216
+  }
+ ],
+ "alpha_by_feature": {
+  "team_form": {
+   "stumps": 231,
+   "alpha_total": 7.01
+  },
+  "quali_position": {
+   "stumps": 26,
+   "alpha_total": 2.374
+  },
+  "grid": {
+   "stumps": 11,
+   "alpha_total": 0.864
+  },
+  "num_pitstops": {
+   "stumps": 7,
+   "alpha_total": 0.537
+  },
+  "driver_form": {
+   "stumps": 3,
+   "alpha_total": 0.349
+  },
+  "first_stop_pct": {
+   "stumps": 3,
+   "alpha_total": 0.246
+  }
+ }
+}
