@@ -4,12 +4,12 @@ Course project for Data Science Lifecycle at CU Boulder. The question: how much 
 
 Live site: https://nividpathak.github.io/f1-performance-lifecycle/
 
-Done so far: Introduction, Data Prep & EDA (Milestone 1), Clustering and PCA (Milestone 2), Naive Bayes and Decision Trees (Milestone 3), and Regression and AdaBoost (Milestone 4). The other tabs get filled in as the course goes on.
+All tabs are done: Introduction with Q&A, Data Prep & EDA (Milestone 1), Clustering and PCA (Milestone 2), Naive Bayes and Decision Trees (Milestone 3), Regression and AdaBoost (Milestone 4), and GradientBoosting, XGBoost and Conclusions (Milestone 5).
 
 ## Data
 
 - [Jolpica-F1 API](https://github.com/jolpica/jolpica-f1): results, qualifying, and pit stops for every race from 2021 to 2023 (66 races).
-- [FastF1](https://docs.fastf1.dev/): tyre compounds and weather for 38 of those races (the public timing feed rate-limited me before I got the rest), plus the Bahrain track outline used on the Introduction tab.
+- [FastF1](https://docs.fastf1.dev/): tyre compounds and weather for 38 of those races (the public timing feed hit its rate limit before the rest), plus the Bahrain track outline used on the Introduction tab.
 
 ## Layout
 
@@ -37,12 +37,14 @@ data/milestone3/            labeled data, 2021-22 train / 2023 test split, NB + 
 assets/img/m3/              naive bayes + decision tree figures
 data/milestone4/            regression + adaboost inputs, encoded sets, results
 assets/img/m4/              regression + adaboost figures
+data/milestone5/            gradient boosting + xgboost sets, results, model comparison, Q&A numbers
+assets/img/m5/              gradient boosting, xgboost and conclusions figures
 code/                       fetch, clean, chart-prep, clustering, PCA, NB, tree, regression and boosting scripts
 ```
 
 ## Rebuilding the data
 
-Scripts find their files through `code/paths.py`, so run them from anywhere. You need Python 3 with `pandas`, `numpy`, and `matplotlib`, plus `fastf1` for the FastF1 scripts and `scikit-learn` and `scipy` for Milestones 2 to 4.
+Scripts find their files through `code/paths.py`, so run them from anywhere. You need Python 3 with `pandas`, `numpy`, and `matplotlib`, plus `fastf1` for the FastF1 scripts and `scikit-learn` and `scipy` for Milestones 2 to 5, and `xgboost` for Milestone 5.
 
 ```bash
 python code/fetch_jolpica.py            # results + qualifying -> data/raw_pulls/
@@ -60,6 +62,10 @@ python code/decision_tree.py            # three trees + pruning + overfitting ch
 python code/extra_features.py           # do 6 more pre-race features help?
 python code/regression.py               # linear (finish position) + logistic (top 10)
 python code/adaboost.py                 # adaboost with stumps, tuned by grouped CV
+python code/gradient_boosting.py        # gradient boosting, rate x depth x trees tuned by grouped CV
+python code/xgboost_model.py            # xgboost with early stopping on the last 8 races of 2022
+python code/compare_models.py           # every supervised model on the 2023 test set
+python code/conclusions.py              # plain-language figures + numbers for the Q&A
 ```
 
 The raw pulls are already committed, so you only need `build_dataset.py` onward to regenerate what the site uses.

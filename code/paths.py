@@ -23,3 +23,7 @@ M3_DATA = DATA / "milestone3"
 # Milestone 4 (regression + adaboost)
 M4_IMG = IMG / "m4"
 M4_DATA = DATA / "milestone4"
+
+# Milestone 5 (gradient boosting + xgboost + conclusions)
+M5_IMG = IMG / "m5"
+M5_DATA = DATA / "milestone5"

@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     })
     .catch((err) => console.error("Failed to load sample tables", err));
 
-  for (const file of ["data/milestone2/sample_tables.json", "data/milestone3/sample_tables.json", "data/milestone4/sample_tables.json"]) {
+  for (const file of ["data/milestone2/sample_tables.json", "data/milestone3/sample_tables.json", "data/milestone4/sample_tables.json", "data/milestone5/sample_tables.json"]) {
     fetch(file)
       .then((r) => r.json())
       .then((d) => {

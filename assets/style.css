@@ -416,3 +416,6 @@ pre.code .c { color: var(--faint); }
 }
 .credit { color: var(--faint); font-size: .78rem; }
 .credit a { color: inherit; }
+
+.qa-list li { margin-bottom: 1.1rem; }
+.qa-list li p { margin: .35rem 0 0; color: var(--dim); }
