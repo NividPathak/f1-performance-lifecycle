@@ -1,0 +1,210 @@
+{
+ "q1_rho_all": 0.7343111822440945,
+ "q1_rho_season": {
+  "2021": 0.7595539138155524,
+  "2022": 0.7380654124038645,
+  "2023": 0.7050280868089382
+ },
+ "q1_by_circuit": {
+  "Las Vegas Strip Street Circuit": 0.093,
+  "Sochi Autodrom": 0.41,
+  "Hungaroring": 0.566,
+  "Circuit Gilles Villeneuve": 0.569,
+  "Istanbul Park": 0.608,
+  "Marina Bay Street Circuit": 0.61,
+  "Autodromo Nazionale di Monza": 0.671,
+  "Albert Park Grand Prix Circuit": 0.684,
+  "Lusail International Circuit": 0.704,
+  "Autodromo Enzo e Dino Ferrari": 0.716,
+  "Miami International Autodrome": 0.723,
+  "Circuit de Barcelona-Catalunya": 0.731,
+  "Aut\u00f3dromo Hermanos Rodr\u00edguez": 0.736,
+  "Jeddah Corniche Circuit": 0.739,
+  "Circuit Paul Ricard": 0.743,
+  "Circuit Park Zandvoort": 0.743,
+  "Circuit of the Americas": 0.763,
+  "Baku City Circuit": 0.764,
+  "Aut\u00f3dromo Jos\u00e9 Carlos Pace": 0.764,
+  "Bahrain International Circuit": 0.777,
+  "Circuit de Spa-Francorchamps": 0.797,
+  "Silverstone Circuit": 0.802,
+  "Red Bull Ring": 0.841,
+  "Yas Marina Circuit": 0.865,
+  "Aut\u00f3dromo Internacional do Algarve": 0.865,
+  "Suzuka Circuit": 0.881,
+  "Circuit de Monaco": 0.9
+ },
+ "q1_pole_win": 0.5303030303030303,
+ "q2_conversion": {
+  "Haas F1 Team": 0.333,
+  "Alfa Romeo": 0.429,
+  "Williams": 0.467,
+  "AlphaTauri": 0.556,
+  "McLaren": 0.727,
+  "Alpine F1 Team": 0.729,
+  "Aston Martin": 0.816,
+  "Ferrari": 0.817,
+  "Mercedes": 0.84,
+  "Red Bull": 0.877
+ },
+ "q2_places_gained": {
+  "Alfa Romeo": 1.53,
+  "AlphaTauri": 1.0,
+  "Alpine F1 Team": 1.82,
+  "Aston Martin": 2.38,
+  "Ferrari": 0.6,
+  "Haas F1 Team": 0.08,
+  "McLaren": 0.38,
+  "Mercedes": 1.24,
+  "Red Bull": 2.3,
+  "Williams": 1.43
+ },
+ "q3_finish_by_stops": {
+  "0": {
+   "mean": 10.48,
+   "count": 21
+  },
+  "1": {
+   "mean": 8.66,
+   "count": 355
+  },
+  "2": {
+   "mean": 9.14,
+   "count": 447
+  },
+  "3": {
+   "mean": 9.18,
+   "count": 197
+  },
+  "4": {
+   "mean": 9.71,
+   "count": 69
+  },
+  "5": {
+   "mean": 10.19,
+   "count": 21
+  },
+  "6": {
+   "mean": 10.0,
+   "count": 8
+  },
+  "7": {
+   "mean": 13.67,
+   "count": 3
+  }
+ },
+ "q4_gained_by_timing": {
+  "very early": 1.05,
+  "early": 1.23,
+  "middle": 1.32,
+  "late": 2.49
+ },
+ "q5_races_with_stints": 38,
+ "q5_gained_by_start_tyre": {
+  "P11+": {
+   "HARD": 5.08,
+   "INTERMEDIATE": 4.7,
+   "MEDIUM": 2.27,
+   "SOFT": 3.19,
+   "UNKNOWN": 1.09,
+   "WET": 1.75
+  },
+  "top 10": {
+   "HARD": -0.4,
+   "INTERMEDIATE": -1.37,
+   "MEDIUM": -0.1,
+   "SOFT": -0.74,
+   "UNKNOWN": 0.33,
+   "WET": -0.42
+  }
+ },
+ "q5_gained_by_compounds": {
+  "1.0": {
+   "mean": 0.59,
+   "count": 39
+  },
+  "2.0": {
+   "mean": 1.59,
+   "count": 465
+  },
+  "3.0": {
+   "mean": 0.62,
+   "count": 130
+  },
+  "4.0": {
+   "mean": 1.0,
+   "count": 12
+  },
+  "5.0": {
+   "mean": -6.0,
+   "count": 1
+  }
+ },
+ "q6_rho_rain": {
+  "False": 0.7605487377363839,
+  "True": 0.7157573370620298
+ },
+ "q6_rho_hot": {
+  "cooler": 0.7674584389936149,
+  "hot": 0.7306521500317158
+ },
+ "q6_races_with_weather": 38,
+ "q7_fast": {
+  "rho": 0.7472741406706165,
+  "avg_places_moved": 2.93491124260355,
+  "pole_win": 0.4
+ },
+ "q7_tight": {
+  "rho": 0.7223377645626907,
+  "avg_places_moved": 3.2672811059907834,
+  "pole_win": 0.46153846153846156
+ },
+ "q8_team_rank": {
+  "2021": {
+   "Alfa Romeo": 9,
+   "AlphaTauri": 6,
+   "Alpine F1 Team": 5,
+   "Aston Martin": 7,
+   "Ferrari": 3,
+   "Haas F1 Team": 10,
+   "McLaren": 4,
+   "Mercedes": 1,
+   "Red Bull": 2,
+   "Williams": 8
+  },
+  "2022": {
+   "Alfa Romeo": 7,
+   "AlphaTauri": 8,
+   "Alpine F1 Team": 4,
+   "Aston Martin": 6,
+   "Ferrari": 2,
+   "Haas F1 Team": 9,
+   "McLaren": 5,
+   "Mercedes": 3,
+   "Red Bull": 1,
+   "Williams": 10
+  },
+  "2023": {
+   "Alfa Romeo": 9,
+   "AlphaTauri": 8,
+   "Alpine F1 Team": 6,
+   "Aston Martin": 4,
+   "Ferrari": 3,
+   "Haas F1 Team": 10,
+   "McLaren": 4,
+   "Mercedes": 2,
+   "Red Bull": 1,
+   "Williams": 7
+  }
+ },
+ "q9_penalty": {
+  "n": 85,
+  "places_gained": 6.188235294117647,
+  "finish_minus_quali": 0.16470588235294117
+ },
+ "misses": {
+  "car retired or crashed": 18,
+  "missed by one place": 33,
+  "a real surprise on the day": 64
+ }
+}

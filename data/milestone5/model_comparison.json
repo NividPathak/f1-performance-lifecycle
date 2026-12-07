@@ -1,0 +1,79 @@
+{
+ "table": [
+  {
+   "model": "Baseline: always 'No points'",
+   "features": "none",
+   "acc3": 0.5,
+   "acc2": 0.5
+  },
+  {
+   "model": "Baseline: grid-only rule",
+   "features": "grid",
+   "acc3": 0.6591,
+   "acc2": 0.7364
+  },
+  {
+   "model": "Multinomial Naive Bayes",
+   "features": "5 pre-race, binned",
+   "acc3": 0.6864,
+   "acc2": 0.8
+  },
+  {
+   "model": "Bernoulli Naive Bayes",
+   "features": "5 pre-race, binned",
+   "acc3": 0.6864,
+   "acc2": 0.8045
+  },
+  {
+   "model": "Gaussian Naive Bayes",
+   "features": "5 pre-race",
+   "acc3": 0.6932,
+   "acc2": null
+  },
+  {
+   "model": "Decision tree A (depth 3)",
+   "features": "5 pre-race",
+   "acc3": 0.6795,
+   "acc2": 0.7909
+  },
+  {
+   "model": "Decision tree B (depth 3)",
+   "features": "all 8",
+   "acc3": 0.7136,
+   "acc2": null
+  },
+  {
+   "model": "Logistic regression",
+   "features": "4 pre-race",
+   "acc3": 0.7227,
+   "acc2": 0.7932
+  },
+  {
+   "model": "AdaBoost (281 stumps)",
+   "features": "all 8 + team",
+   "acc3": 0.6977,
+   "acc2": 0.7841
+  },
+  {
+   "model": "Gradient boosting (13 trees)",
+   "features": "all 8 + team",
+   "acc3": 0.7318,
+   "acc2": 0.8114
+  },
+  {
+   "model": "XGBoost (36 trees)",
+   "features": "all 8 + team",
+   "acc3": 0.7386,
+   "acc2": 0.8091
+  }
+ ],
+ "xgb_vs_tree_b": {
+  "diff": 0.025,
+  "ci95": [
+   -0.0114,
+   0.0614
+  ],
+  "xgb_only_right": 40,
+  "tree_only_right": 29
+ }
+}
